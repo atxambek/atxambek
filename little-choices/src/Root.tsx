@@ -12,6 +12,8 @@ import {LaterCoverVertical, LaterThumbCall, LaterThumbStack, LaterThumbVoicemail
 import {LATER_TIMELINE, laterTotal} from './later/timeline';
 import {SorryCastSheet} from './sorry/castSheet';
 import {SorryA2Split, SorryNYE, SorryS05, SorryS08, SorryS13, SorryS17} from './sorry/frames';
+import {SorryFilm} from './sorry/film';
+import {SORRY_TIMELINE, sorryTotal} from './sorry/timeline';
 import {FPS, H, W} from './theme';
 import {shotFrames, TIMELINE} from './timeline';
 import {toFrames} from './time';
@@ -103,7 +105,23 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="later-S07" component={LaterS07} fps={FPS} width={W} height={H} durationInFrames={300} />
     <Composition id="later-S13" component={LaterS13} fps={FPS} width={W} height={H} durationInFrames={300} />
     <Composition id="later-S18" component={LaterS18} fps={FPS} width={W} height={H} durationInFrames={360} />
-    {/* SORRY (episode 5) */}
+    {/* SORRY (episode 5) — the film, 16:9 only. Pass --props='{"fps":10}' for the animatic. */}
+    <Composition
+      id="SorryFilm"
+      component={SorryFilm}
+      fps={FPS}
+      width={W}
+      height={H}
+      durationInFrames={sorryTotal(FPS)}
+      defaultProps={{fps: FPS} as FilmProps}
+      calculateMetadata={({props}) => {
+        const fps = Number((props as FilmProps).fps) || FPS;
+        return {fps, durationInFrames: sorryTotal(fps)};
+      }}
+    />
+    {SORRY_TIMELINE.map((s) => (
+      <Composition key={`sorry-${s.id}`} id={`sorry-shot-${s.id}`} component={() => <>{s.render(shotFrames(s))}</>} fps={FPS} width={W} height={H} durationInFrames={shotFrames(s)} />
+    ))}
     <Composition id="sorry-cast" component={SorryCastSheet} fps={FPS} width={W} height={H} durationInFrames={1} />
     {/* SORRY — phase 1 style frames */}
     <Composition id="sorry-S05" component={SorryS05} fps={FPS} width={W} height={H} durationInFrames={360} />

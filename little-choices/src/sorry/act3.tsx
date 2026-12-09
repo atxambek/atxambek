@@ -173,6 +173,11 @@ export const SorryS10: React.FC<{dur: number}> = () => {
   const ph = (f - 36) * 0.3;
   const piggyX = 760 + 110 * ramp(f, 36, 72);
   const trophyZoom = 1.25 + 0.1 * ramp(f, 72, 180);
+  // FB3: the boys lift the trophy together; it rides on their inner hands (kid arm: shoulder -24, 13 + 12 units)
+  const lift = 70 + 48 * ease(ramp(f, 78, 104));
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const handY = 844 + 3.6 * (-24 + 13 * Math.cos(rad(lift)) + 12 * Math.cos(rad(lift + 8)));
+  const kidLift: Pose = {armF: [lift, 8], armB: [lift - 12, 12], legF: [6, 0], legB: [-6, 0], headTilt: -10 * ramp(f, 80, 104)};
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={SEPIA}>
@@ -204,9 +209,9 @@ export const SorryS10: React.FC<{dur: number}> = () => {
             <Layer>
               <MomGarage f={f} />
               <PingPongTable g={GT} id="fb3" />
-              <StickFigure x={860} y={839} scale={3.6} {...LITTLE_BEN} pose={{armF: [150, 14], armB: [140, 18], legF: [6, 0], legB: [-6, 0], headTilt: -14}} eyes="happy" look={[6, -2]} glow="amber" glowStrength={0.6} />
-              <StickFigure x={1060} y={844} scale={3.3} {...LITTLE_LEO} facing={-1} pose={{armF: [150, 14], armB: [140, 18], legF: [6, 0], legB: [-6, 0], headTilt: -14}} eyes="happy" look={[6, -2]} glow="amber" glowStrength={0.6} />
-              <CardboardTrophy x={960} y={667 + Math.sin(f * 0.2) * 3} s={0.8} />
+              <StickFigure x={872} y={844} scale={3.6} {...LITTLE_BEN} pose={kidLift} eyes="happy" look={[6, -2]} glow="amber" glowStrength={0.6} />
+              <StickFigure x={1050} y={846} scale={3.3} {...LITTLE_LEO} facing={-1} pose={kidLift} eyes="happy" look={[6, -2]} glow="amber" glowStrength={0.6} />
+              <CardboardTrophy x={961} y={handY - 47 + (f > 104 ? Math.sin((f - 104) * 0.2) * 3 : 0)} s={0.8} />
             </Layer>
           </Camera>
         )}

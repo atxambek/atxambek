@@ -507,13 +507,14 @@ export const PillowWall: React.FC<{x: number; y: number; rows?: number; build?: 
 
 /* ================================================================== MOM'S GARDEN (spring evening) */
 
-export const Garden: React.FC<{f?: number; dusk?: number}> = ({f = 0, dusk = 0.5}) => (
+/** Mom's garden. dusk 0 = golden hour → 1 = night; day 1 = a bright spring afternoon (string lights off). */
+export const Garden: React.FC<{f?: number; dusk?: number; day?: number}> = ({f = 0, dusk = 0.5, day = 0}) => (
   <g>
     <defs>
       <linearGradient id="gdSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={mixHex('#5a6aa0', '#2c2f5c', dusk)} />
-        <stop offset="0.55" stopColor={mixHex('#e8a28a', '#c47a86', dusk)} />
-        <stop offset="1" stopColor={mixHex('#ffd59a', '#f0a87a', dusk)} />
+        <stop offset="0" stopColor={mixHex('#7fa8d8', mixHex('#5a6aa0', '#2c2f5c', dusk), 1 - day)} />
+        <stop offset="0.55" stopColor={mixHex('#bcd6ea', mixHex('#e8a28a', '#c47a86', dusk), 1 - day)} />
+        <stop offset="1" stopColor={mixHex('#f2efdc', mixHex('#ffd59a', '#f0a87a', dusk), 1 - day)} />
       </linearGradient>
       <linearGradient id="gdGrass" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#3a5a32" />
@@ -538,11 +539,11 @@ export const Garden: React.FC<{f?: number; dusk?: number}> = ({f = 0, dusk = 0.5
     <rect x={136} y={300} width={8} height={180} fill="#4a3226" />
     <rect x={280} y={560} width={130} height={370} fill="#ffd59a" />
     <rect x={292} y={572} width={106} height={358} fill="#ffcf8a" opacity={0.7} />
-    <LightPool id="gdDoor" x={345} y={760} rx={260} ry={320} color={WARM.lamp} opacity={0.3} />
+    <LightPool id="gdDoor" x={345} y={760} rx={260} ry={320} color={WARM.lamp} opacity={0.3 * (1 - 0.7 * day)} />
     {/* string lights: house → pole */}
     <rect x={1880} y={180} width={10} height={600} fill="#1a120c" />
-    <StringLights x1={420} y1={250} x2={1880} y2={200} sag={70} n={22} f={f} />
-    <StringLights x1={420} y1={330} x2={1880} y2={300} sag={60} n={20} f={f + 40} />
+    <StringLights x1={420} y1={250} x2={1880} y2={200} sag={70} n={22} f={f} on={1 - day} />
+    <StringLights x1={420} y1={330} x2={1880} y2={300} sag={60} n={20} f={f + 40} on={1 - day} />
     {/* lawn */}
     <rect y={740} width={1920} height={340} fill="url(#gdGrass)" />
     {Array.from({length: 60}).map((_, i) => (
