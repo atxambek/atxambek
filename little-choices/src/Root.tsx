@@ -10,6 +10,8 @@ import {LaterFilm} from './later/film';
 import {LaterVertical} from './later/vertical';
 import {LaterCoverVertical, LaterThumbCall, LaterThumbStack, LaterThumbVoicemail} from './later/thumbnails';
 import {LATER_TIMELINE, laterTotal} from './later/timeline';
+import {SorryCastSheet} from './sorry/castSheet';
+import {SorryA2Split, SorryNYE, SorryS05, SorryS08, SorryS13, SorryS17} from './sorry/frames';
 import {FPS, H, W} from './theme';
 import {shotFrames, TIMELINE} from './timeline';
 import {toFrames} from './time';
@@ -101,6 +103,15 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="later-S07" component={LaterS07} fps={FPS} width={W} height={H} durationInFrames={300} />
     <Composition id="later-S13" component={LaterS13} fps={FPS} width={W} height={H} durationInFrames={300} />
     <Composition id="later-S18" component={LaterS18} fps={FPS} width={W} height={H} durationInFrames={360} />
+    {/* SORRY (episode 5) */}
+    <Composition id="sorry-cast" component={SorryCastSheet} fps={FPS} width={W} height={H} durationInFrames={1} />
+    {/* SORRY — phase 1 style frames */}
+    <Composition id="sorry-S05" component={SorryS05} fps={FPS} width={W} height={H} durationInFrames={360} />
+    <Composition id="sorry-A2split" component={SorryA2Split} fps={FPS} width={W} height={H} durationInFrames={210} />
+    <Composition id="sorry-NYE" component={SorryNYE} fps={FPS} width={W} height={H} durationInFrames={300} />
+    <Composition id="sorry-S08" component={SorryS08} fps={FPS} width={W} height={H} durationInFrames={300} />
+    <Composition id="sorry-S13" component={SorryS13} fps={FPS} width={W} height={H} durationInFrames={300} />
+    <Composition id="sorry-S17" component={SorryS17} fps={FPS} width={W} height={H} durationInFrames={360} />
     {/* Each shot on its own, for scrubbing and style frames */}
     {TIMELINE.map((s) => (
       <Composition key={s.id} id={`shot-${s.id}`} component={() => <>{s.render(shotFrames(s))}</>} fps={FPS} width={W} height={H} durationInFrames={shotFrames(s)} />

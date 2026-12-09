@@ -38,6 +38,28 @@ export const POSES: Record<string, Pose> = {
   sitKnit: {armF: [40, 70], armB: [30, 75], legF: [88, -86], legB: [80, -80], lean: -8, headTilt: 14},
   sitPhoneEar: {armF: [40, 70], armB: [-110, -100], legF: [88, -86], legB: [80, -80], lean: -10, headTilt: 2},
   hugSide: {armF: [70, 40], armB: [60, 30], legF: [3, 0], legB: [-3, 0], headTilt: -6},
+  // SORRY
+  paddleReady: {armF: [48, 62], armB: [22, 40], legF: [14, -18], legB: [-12, -10], lean: 12, headTilt: -4},
+  forehand: {armF: [96, 18], armB: [-10, 30], legF: [16, -16], legB: [-14, -8], lean: 10, headTilt: -6},
+  backswing: {armF: [-30, 70], armB: [30, 40], legF: [14, -18], legB: [-12, -10], lean: 8, headTilt: -4},
+  armsUp: {armF: [168, 8], armB: [158, 14], legF: [4, 0], legB: [-4, 0], headTilt: -12},
+  armsCrossed: {armF: [26, 112], armB: [20, 118], legF: [4, 0], legB: [-4, 0], headTilt: -4},
+  point: {armF: [92, 4], armB: [-6, -4], legF: [6, 0], legB: [-6, 0], lean: 4, headTilt: 0},
+  slapDown: {armF: [58, 30], armB: [-8, -6], legF: [8, -4], legB: [-6, -4], lean: 16, headTilt: 10},
+  sitTable: {armF: [44, 78], armB: [36, 82], legF: [88, -86], legB: [80, -80], lean: -2, headTilt: 4},
+  sitTableDown: {armF: [40, 70], armB: [30, 76], legF: [88, -86], legB: [80, -80], lean: 6, headTilt: 22, headDy: 1.5},
+  clap: {armF: [62, 70], armB: [54, 78], legF: [4, 0], legB: [-4, 0], headTilt: -6},
+  sitClap: {armF: [62, 70], armB: [54, 78], legF: [88, -86], legB: [80, -80], lean: -6, headTilt: -6},
+  blow: {armF: [30, 60], armB: [24, 64], legF: [4, 0], legB: [-4, 0], lean: 18, headTilt: 14},
+  hugFront: {armF: [84, 56], armB: [76, 64], legF: [6, 0], legB: [-6, 0], lean: 6, headTilt: 4},
+  reachOut: {armF: [78, 10], armB: [-8, -4], legF: [6, 0], legB: [-6, 0], lean: 3, headTilt: 2},
+  carry: {armF: [62, 34], armB: [56, 40], legF: [4, 0], legB: [-4, 0], lean: -4, headTilt: 4},
+  kneelLay: {armF: [80, 20], armB: [60, 30], legF: [96, -110], legB: [20, -100], lean: 26, headTilt: 18},
+  guitar: {armF: [44, 74], armB: [64, 50], legF: [88, -86], legB: [80, -80], lean: -6, headTilt: 18},
+  plate: {armF: [56, 52], armB: [50, 58], legF: [4, 0], legB: [-4, 0], headTilt: 8},
+  pillowHug: {armF: [40, 96], armB: [34, 100], legF: [88, -86], legB: [80, -80], lean: 4, headTilt: 10},
+  shrug: {armF: [30, 110], armB: [-20, 100], legF: [4, 0], legB: [-4, 0], headTilt: -2},
+  lean: {armF: [10, 10], armB: [-40, 60], legF: [8, 0], legB: [-10, 0], lean: -4, headTilt: 2},
 };
 
 type Dims = {
@@ -84,8 +106,13 @@ export type StickFigureProps = {
   glowStrength?: number; // 0..1
   kid?: boolean;
   build?: 'adult' | 'kid' | 'elder';
-  hair?: 'none' | 'tuft' | 'bun';
+  hair?: 'none' | 'tuft' | 'bun' | 'curls' | 'perm'; // curls = big cloud on top (Leo), perm = short tight curls (SORRY's Mom)
   glasses?: boolean;
+  beard?: boolean; // rounded jaw shape on the front of the face
+  headphones?: string; // colour; worn around the neck
+  cap?: string; // baseball cap colour, brim to the front
+  necklace?: boolean; // small white beads
+  boy?: boolean; // kid build without the pigtails and the yellow clip
   scarf?: string; // scarf colour; omitted = no scarf
   itemF?: React.ReactNode; // drawn at the front hand (local coords, rotate follows forearm if itemRotate)
   itemB?: React.ReactNode;
@@ -96,6 +123,7 @@ export type StickFigureProps = {
 export const StickFigure: React.FC<StickFigureProps> = ({
   x, y, scale = 1, facing = 1, rotate = 0, pose = POSES.stand, eyes = 'open', brows = 0, browLift = 0,
   look, mouth = 'none', glow = 'rim', glowStrength = 1, kid = false, build, hair = 'none', glasses = false, scarf, itemF, itemB, itemBehind = false, opacity = 1,
+  beard = false, headphones, cap, necklace = false, boy = false,
 }) => {
   const id = useId().replace(/:/g, '');
   const b = build ?? (kid ? 'kid' : 'adult');
@@ -166,7 +194,7 @@ export const StickFigure: React.FC<StickFigureProps> = ({
           {!itemBehind && at(armB.end, itemB)}
           <rect x={-d.torsoW / 2} y={-d.torsoH} width={d.torsoW} height={d.torsoH + 2} rx={d.torsoW * 0.42} fill={INK} />
           <g transform={`translate(0 ${headCY}) rotate(${pose.headTilt ?? 0})`}>
-            {kid && (
+            {kid && !boy && (
               <g fill={INK}>
                 {/* pigtails */}
                 <ellipse cx={-d.headR * 1.05} cy={-d.headR * 0.35} rx={d.headR * 0.42} ry={d.headR * 0.3} transform={`rotate(-25 ${-d.headR * 1.05} ${-d.headR * 0.35})`} />
@@ -178,7 +206,33 @@ export const StickFigure: React.FC<StickFigureProps> = ({
             {hair === 'tuft' && (
               <path d={`M${-d.headR * 0.28},${-d.headR * 0.9} Q${-d.headR * 0.05},${-d.headR * 1.62} ${d.headR * 0.5},${-d.headR * 1.42} Q${d.headR * 0.18},${-d.headR * 1.22} ${d.headR * 0.3},${-d.headR * 0.86} Z`} fill={INK} />
             )}
-            {kid && (
+            {hair === 'curls' && (
+              <g fill={INK}>
+                {[[-0.62, -0.62, 0.42], [-0.18, -0.92, 0.46], [0.32, -0.86, 0.42], [0.7, -0.5, 0.34], [-0.9, -0.18, 0.34], [-0.45, -1.18, 0.32], [0.12, -1.24, 0.3], [0.56, -1.06, 0.28]].map(([cx, cy, cr], i) => (
+                  <circle key={i} cx={cx * d.headR} cy={cy * d.headR} r={cr * d.headR} />
+                ))}
+              </g>
+            )}
+            {hair === 'perm' && (
+              <g fill={INK}>
+                {[[-0.66, -0.56, 0.3], [-0.28, -0.84, 0.3], [0.16, -0.9, 0.29], [0.56, -0.66, 0.26], [-0.9, -0.12, 0.27], [-0.52, -0.98, 0.22], [0.0, -1.06, 0.22]].map(([cx, cy, cr], i) => (
+                  <circle key={i} cx={cx * d.headR} cy={cy * d.headR} r={cr * d.headR} />
+                ))}
+              </g>
+            )}
+            {beard && (
+              // a short full beard: pushes the jaw line down and forward, past the shoulders, so it reads in silhouette
+              <path d={`M${-d.headR * 0.62},${d.headR * 0.48} Q${-d.headR * 0.42},${d.headR * 1.3} ${d.headR * 0.25},${d.headR * 1.34} Q${d.headR * 0.98},${d.headR * 1.36} ${d.headR * 1.14},${d.headR * 0.84} Q${d.headR * 1.22},${d.headR * 0.5} ${d.headR * 0.97},${d.headR * 0.24} Z`} fill={INK} />
+            )}
+            {cap && (
+              <g>
+                <path d={`M${-d.headR * 1.0},${-d.headR * 0.12} A${d.headR * 1.0},${d.headR * 1.0} 0 0 1 ${d.headR * 1.0},${-d.headR * 0.12} Z`} fill={cap} />
+                <path d={`M${d.headR * 0.55},${-d.headR * 0.2} L${d.headR * 1.72},${-d.headR * 0.12} Q${d.headR * 1.8},${d.headR * 0.02} ${d.headR * 1.6},${d.headR * 0.06} L${d.headR * 0.62},${d.headR * 0.02} Z`} fill={cap} />
+                <path d={`M${-d.headR * 1.0},${-d.headR * 0.12} L${d.headR * 0.98},${-d.headR * 0.12}`} stroke="#000" strokeOpacity={0.3} strokeWidth={d.headR * 0.1} />
+                <circle cx={-d.headR * 0.05} cy={-d.headR * 1.0} r={d.headR * 0.1} fill={cap} />
+              </g>
+            )}
+            {kid && !boy && (
               <g transform={`translate(${d.headR * 0.45} ${-d.headR * 0.86}) rotate(20)`}>
                 <rect x={-4.2} y={-1.9} width={8.4} height={3.8} rx={1.9} fill={MIA_CLIP} />
                 <circle cx={-4.4} cy={0} r={1.9} fill={MIA_CLIP} />
@@ -199,6 +253,20 @@ export const StickFigure: React.FC<StickFigureProps> = ({
               </g>
             )}
           </g>
+          {headphones && (
+            <g>
+              <path d={`M${-d.torsoW * 0.42},${-d.torsoH - 1} Q0,${-d.torsoH + d.torsoW * 0.5} ${d.torsoW * 0.42},${-d.torsoH - 1}`} stroke={headphones} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+              <rect x={d.torsoW * 0.26} y={-d.torsoH - 4.5} width={7.5} height={9.5} rx={3} fill={headphones} />
+              <rect x={-d.torsoW * 0.26 - 7.5} y={-d.torsoH - 4.5} width={7.5} height={9.5} rx={3} fill={headphones} opacity={0.75} />
+            </g>
+          )}
+          {necklace && (
+            <g fill="#f4efe6">
+              {[-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36].map((t, i) => (
+                <circle key={i} cx={t * d.torsoW} cy={-d.torsoH + 3.2 + Math.cos(t * 3.6) * -1.8 + 1.8 + Math.abs(t) * -2} r={1.25} />
+              ))}
+            </g>
+          )}
           {scarf && (
             <g>
               {/* wrap around the neck, then one tail hanging at the front */}
