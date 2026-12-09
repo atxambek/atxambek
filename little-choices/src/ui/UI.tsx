@@ -45,8 +45,8 @@ export type SubKind = 'spoken' | 'excuse' | 'thought' | 'phone'; // phone = hear
  * Dialogue subtitle. (x, y) = bottom-centre anchor in frame px (usually just above the speaker's head).
  * Fades in over 6 frames, out over 8. `from`/`to` are frames relative to the enclosing Sequence.
  */
-export const Subtitle: React.FC<{text: string; kind?: SubKind; x: number; y: number; from?: number; to?: number; size?: number}> = ({
-  text, kind = 'spoken', x: x0, y: y0, from = 0, to = 99999, size = 46,
+export const Subtitle: React.FC<{text: string; kind?: SubKind; x: number; y: number; from?: number; to?: number; size?: number; color?: string}> = ({
+  text, kind = 'spoken', x: x0, y: y0, from = 0, to = 99999, size = 46, color: colorOverride,
 }) => {
   let x = x0;
   let y = y0;
@@ -80,7 +80,8 @@ export const Subtitle: React.FC<{text: string; kind?: SubKind; x: number; y: num
   }
   const op = Math.min(interpolate(f, [from, from + 6], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [to - 8, to], [1, 0], {extrapolateLeft: 'clamp'}));
   const thought = kind === 'thought';
-  const color = kind === 'excuse' ? EXCUSE : thought ? '#d4d9e2' : '#ffffff';
+  // colorOverride: e.g. an excuse heard through a phone (orange text + speaker icon)
+  const color = colorOverride ?? (kind === 'excuse' ? EXCUSE : thought ? '#d4d9e2' : '#ffffff');
   return (
     <div
       style={{
@@ -108,8 +109,8 @@ export const Subtitle: React.FC<{text: string; kind?: SubKind; x: number; y: num
       {kind === 'phone' ? (
         <span style={{display: 'inline-flex', alignItems: 'center', gap: 14}}>
           <svg width={size * 0.72} height={size * 0.72} viewBox="0 0 24 24" style={{flex: 'none'}}>
-            <path d="M3,9 L7,9 L12,4 L12,20 L7,15 L3,15 Z" fill="#ffffff" />
-            <path d="M15.5,8.5 C17,10 17,14 15.5,15.5 M18,6 C21,9 21,15 18,18" stroke="#ffffff" strokeWidth={1.8} fill="none" strokeLinecap="round" />
+            <path d="M3,9 L7,9 L12,4 L12,20 L7,15 L3,15 Z" fill={color} />
+            <path d="M15.5,8.5 C17,10 17,14 15.5,15.5 M18,6 C21,9 21,15 18,18" stroke={color} strokeWidth={1.8} fill="none" strokeLinecap="round" />
           </svg>
           {shown}
         </span>

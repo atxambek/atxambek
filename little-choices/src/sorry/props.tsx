@@ -291,13 +291,14 @@ export const Ball: React.FC<{x: number; y: number; r?: number; trail?: [number, 
 /* ================================================================== CHAMPS photo */
 
 /** Framed photo: two boys lifting a cardboard trophy. `label` writes CHAMPS on it (only when big enough to read). */
-export const ChampsPhoto: React.FC<{x: number; y: number; w: number; label?: boolean; tilt?: number; tone?: number}> = ({x, y, w, label = false, tilt = 0, tone = 1}) => {
+export const ChampsPhoto: React.FC<{x: number; y: number; w: number; label?: boolean; tilt?: number; tone?: number; print?: boolean}> = ({x, y, w, label = false, tilt = 0, tone = 1, print = false}) => {
   const h = w * 0.78;
   const s = w / 100;
   const paper = mixHex('#7a6a58', '#e8d3ac', tone);
   return (
     <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
-      <rect x={-w / 2 - 7 * s} y={-h / 2 - 7 * s} width={w + 14 * s} height={h + 14 * s} rx={2 * s} fill="#3a2a1e" />
+      {/* print = an unframed photo print with a white border (Ben's fridge); otherwise a wooden frame */}
+      <rect x={-w / 2 - 7 * s} y={-h / 2 - 7 * s} width={w + 14 * s} height={h + 14 * s} rx={2 * s} fill={print ? mixHex('#8a8478', '#f4efe4', tone) : '#3a2a1e'} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={paper} />
       <g transform={`scale(${s})`} fill="#1c1712">
         {/* boy left (taller) */}

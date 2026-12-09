@@ -178,9 +178,10 @@ export const OldSofa: React.FC<{x: number; y: number; w?: number; color?: string
 export const DINING = {ceil: 70, tableY: 690, tx0: 330, tx1: 1590, depthX: 110, depthY: 62};
 
 /** Mom's dining room. mode: 'party' (Oct 17 birthday) or 'nye' (Dec 31, fireworks in the window). */
-export const MomDining: React.FC<{mode?: 'party' | 'nye'; f?: number; lamp?: number; lamps?: number[]}> = ({mode = 'party', f = 0, lamp = 1, lamps = [960]}) => {
+export const MomDining: React.FC<{mode?: 'party' | 'nye' | 'nyeDay'; f?: number; lamp?: number; lamps?: number[]}> = ({mode = 'party', f = 0, lamp = 1, lamps = [960]}) => {
   const T = DINING;
   const fw = mode === 'nye';
+  const day = mode === 'nyeDay'; // New Year's Eve afternoon: grey snowy daylight in the window
   return (
     <g>
       <defs>
@@ -190,8 +191,8 @@ export const MomDining: React.FC<{mode?: 'party' | 'nye'; f?: number; lamp?: num
           <stop offset="1" stopColor="#1e140d" />
         </radialGradient>
         <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0b1222" />
-          <stop offset="1" stopColor={fw ? '#1d2a46' : '#26304a'} />
+          <stop offset="0" stopColor={day ? '#8e9bb0' : '#0b1222'} />
+          <stop offset="1" stopColor={day ? '#cdd4de' : fw ? '#1d2a46' : '#26304a'} />
         </linearGradient>
         <clipPath id="dWin">
           <rect x={1250} y={190} width={330} height={360} />
@@ -225,13 +226,17 @@ export const MomDining: React.FC<{mode?: 'party' | 'nye'; f?: number; lamp?: num
             })}
             <Snowfall w={1920} h={1080} f={f} n={120} seed={7} size={0.9} />
           </>
+        ) : day ? (
+          <Snowfall w={1920} h={1080} f={f} n={90} seed={7} size={0.9} />
         ) : (
           <circle cx={1500} cy={260} r={24} fill="#e9eef5" opacity={0.85} />
         )}
-        <path d="M1250,520 L1330,470 L1400,500 L1480,450 L1580,490 L1580,550 L1250,550 Z" fill="#0a0e16" />
+        <path d="M1250,520 L1330,470 L1400,500 L1480,450 L1580,490 L1580,550 L1250,550 Z" fill={day ? '#4a5262' : '#0a0e16'} />
+        {day && <path d="M1250,520 L1330,470 L1400,500 L1480,450 L1580,490 L1580,500 L1480,462 L1400,512 L1330,482 L1250,532 Z" fill="#eef2f6" />}
       </g>
       <rect x={1408} y={190} width={12} height={360} fill="#5a3f2a" />
       <rect x={1250} y={364} width={330} height={12} fill="#5a3f2a" />
+      {day && <LightPool id="dDayWin" x={1415} y={420} rx={520} ry={420} color="#dfe8f2" opacity={0.22} />}
       <path d="M1206,150 C1226,300 1196,460 1222,600 L1262,600 C1242,460 1268,300 1254,150 Z" fill="#8a3f34" />
       <path d="M1624,150 C1604,300 1634,460 1608,600 L1568,600 C1588,460 1562,300 1576,150 Z" fill="#8a3f34" />
       {/* sideboard with photos (left) */}
@@ -294,7 +299,7 @@ export const LongTable: React.FC<{x0?: number; x1?: number; y?: number; dx?: num
 
 /* ================================================================== BEN'S KITCHEN (cold, modern) */
 
-export const BenKitchen: React.FC<{f?: number; night?: boolean}> = ({f = 0, night = false}) => (
+export const BenKitchen: React.FC<{f?: number; night?: boolean; bare?: boolean}> = ({f = 0, night = false, bare = false}) => (
   <g>
     <defs>
       <linearGradient id="bkWall" x1="0" y1="0" x2="1" y2="0">
@@ -313,10 +318,11 @@ export const BenKitchen: React.FC<{f?: number; night?: boolean}> = ({f = 0, nigh
     <rect x={170} y={200} width={360} height={360} fill="url(#bkSky)" />
     <g clipPath="url(#bkWin)">
       <path d="M520,560 C480,470 470,380 420,300 M470,440 C520,410 540,380 560,340 M440,360 C390,330 360,300 330,250" stroke="#2c3138" strokeWidth={10} fill="none" strokeLinecap="round" />
-      {!night && [[392, 318], [498, 392], [356, 268]].map(([lx, ly], i) => (
+      {!night && !bare && [[392, 318], [498, 392], [356, 268]].map(([lx, ly], i) => (
         <ellipse key={i} cx={lx} cy={ly + Math.sin(f * 0.05 + i) * 2} rx={9} ry={5} fill="#d9823b" transform={`rotate(${30 + i * 40} ${lx} ${ly})`} />
       ))}
       <rect x={170} y={490} width={360} height={70} fill={night ? '#0e1420' : '#8696a6'} />
+      {bare && <path d="M170,500 Q260,488 350,498 T530,494 L530,512 L170,512 Z" fill={night ? '#3a4658' : '#eef3f7'} />}
     </g>
     <rect x={344} y={200} width={12} height={360} fill="#c9d2dc" />
     {!night && <polygon points="170,560 530,560 760,1000 300,1000" fill="#e6f0f8" opacity={0.08} />}

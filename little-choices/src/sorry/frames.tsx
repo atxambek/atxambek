@@ -18,10 +18,10 @@ import {BED_L, BED_R, BenKitchen, Chair, DINING, Garden, KidsRoom, LeoStudio, Lo
 /** The garage table, same geometry in every garage shot. */
 export const GARAGE_TABLE: TableGeo = {x: 690, y: 728, len: 580, dx: 150, dy: 86, h: 168};
 const GT = GARAGE_TABLE;
-const NET = netFront(GT);
-const WALL_GARAGE = {x: NET.x, y: NET.y, w: GT.dx, rise: GT.dy, t: 26, courseH: 29, perRow: 2};
+export const NET = netFront(GT);
+export const WALL_GARAGE = {x: NET.x, y: NET.y, w: GT.dx, rise: GT.dy, t: 26, courseH: 29, perRow: 2};
 
-const lerpPose = (a: Pose, b: Pose, t: number): Pose => {
+export const lerpPose = (a: Pose, b: Pose, t: number): Pose => {
   const k = ease(Math.max(0, Math.min(1, t)));
   const l = (p: [number, number], q: [number, number]): [number, number] => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
   return {
@@ -31,7 +31,7 @@ const lerpPose = (a: Pose, b: Pose, t: number): Pose => {
     headDy: (a.headDy ?? 0) + ((b.headDy ?? 0) - (a.headDy ?? 0)) * k,
   };
 };
-const PADDLE_DOWN: Pose = {armF: [18, 26], armB: [-6, -4], legF: [4, 0], legB: [-4, 0], headTilt: -2};
+export const PADDLE_DOWN: Pose = {armF: [18, 26], armB: [-6, -4], legF: [4, 0], legB: [-4, 0], headTilt: -2};
 
 /* ------------------------------------------------------------------ S5: the fight, the first brick */
 export const SorryS05: React.FC = () => {
@@ -77,10 +77,10 @@ export const SorryS05: React.FC = () => {
 /* ------------------------------------------------------------------ Act 2, Tue Oct 20: split screen, the wall is the divider */
 export const SorryA2Split: React.FC = () => {
   const f = useF();
-  const down = ramp(f, 176, 190);
+  const down = ramp(f, 204, 218);
   const benPose = lerpPose(POSES.holdPhone, {...POSES.stand, headTilt: 6}, down);
   const leoPose = lerpPose(POSES.sitPhone, POSES.sitLookUp, down);
-  const drop = ramp(f, 112, 138);
+  const drop = ramp(f, 122, 148);
   return (
     <AbsoluteFill>
       <SplitScreen
@@ -94,7 +94,7 @@ export const SorryA2Split: React.FC = () => {
               <StickFigure x={1000} y={722} scale={3.6} {...BEN} pose={benPose} eyes="half" brows={4} look={[6, 3]} glow="cyan" glowStrength={0.6 * (1 - down) + 0.2}
                 itemF={down < 0.5 ? <HandPhone glow={1} angle={-30} /> : undefined} />
             </Layer>
-            <Subtitle text="He should call first." kind="thought" x={980} y={452} from={30} to={176} />
+            <Subtitle text="He should call first." kind="thought" x={980} y={452} from={30} to={204} />
           </AbsoluteFill>
         }
         right={
@@ -105,7 +105,7 @@ export const SorryA2Split: React.FC = () => {
               <StickFigure x={760} y={690} scale={3.6} {...LEO} facing={-1} pose={leoPose} eyes="half" brows={-4} look={[6, 3]} glow="cyan" glowStrength={0.6 * (1 - down) + 0.2}
                 itemF={down < 0.5 ? <HandPhone glow={1} angle={-30} /> : undefined} />
             </Layer>
-            <Subtitle text="He should call first." kind="thought" x={760} y={420} from={30} to={176} />
+            <Subtitle text="He should call first." kind="thought" x={760} y={420} from={30} to={204} />
           </AbsoluteFill>
         }
       >
@@ -117,8 +117,8 @@ export const SorryA2Split: React.FC = () => {
           </svg>
         </AbsoluteFill>
       </SplitScreen>
-      <DateChip text="TUE · OCT 20" opacity={1 - ramp(f, 190, 205)} />
-      {f > 128 && <SilenceMeter days={3} add={ramp(f, 134, 148)} opacity={ramp(f, 128, 140)} />}
+      <DateChip text="TUE · OCT 20" opacity={ramp(f, 2, 12) * (1 - ramp(f, 200, 215))} />
+      {f > 138 && <SilenceMeter days={3} add={ramp(f, 144, 158)} opacity={ramp(f, 138, 150)} />}
       <Vignette strength={0.38} />
     </AbsoluteFill>
   );
