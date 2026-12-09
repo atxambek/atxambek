@@ -17,3 +17,10 @@ out/later/*.wav
 out/later/*.txt
 out/later/*.log
 __pycache__/
+out/sorry/grid
+out/sorry/chk*
+out/sorry/*.mp4
+out/sorry/*.wav
+out/sorry/*.txt
+out/sorry/*.log
+public/audio/sorry_*.wav
